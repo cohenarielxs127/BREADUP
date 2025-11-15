@@ -1,67 +1,1158 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
+  <title>BREADUP – Boulangerie & Service Traiteur</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta name="description" content="BREADUP – Boulangerie artisanale à Noyers-sur-Jabron : pains, viennoiseries, pâtisseries et service traiteur.">
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    :root {
+      --pain-fonce: #7b4a25;
+      --pain-clair: #f3c892;
+      --pain-dore: #f8ad4a;
+      --creme: #fff6e9;
+      --fond: #fffaf2;
+      --texte: #342215;
+      --blanc: #ffffff;
+      --ombre-douce: 0 18px 40px rgba(0, 0, 0, 0.18);
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      --rayon: 1.6rem;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffe9c8 0, #fff5dd 30%, #fffaf2 70%);
+      color: var(--texte);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- NAV --- */
     header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 245, 221, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
     }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 30%, #ffe0b8, #d9823a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blanc);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      box-shadow: 0 12px 24px rgba(217, 130, 58, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Petites "graines" qui bougent en boucle dans le logo */
+    .brand-logo::before,
+    .brand-logo::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 248, 235, 0.9);
+      opacity: 0.8;
+      animation: graines 4s linear infinite;
+    }
+
+    .brand-logo::after {
+      animation-delay: -2s;
+      width: 6px;
+      height: 6px;
+    }
+
+    @keyframes graines {
+      0% {
+        transform: translate(-14px, 10px) scale(1);
+      }
+      25% {
+        transform: translate(10px, 8px) scale(0.9);
+      }
+      50% {
+        transform: translate(12px, -10px) scale(1.1);
+      }
+      75% {
+        transform: translate(-8px, -12px) scale(0.95);
+      }
+      100% {
+        transform: translate(-14px, 10px) scale(1);
+      }
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9rem;
+    }
+
+    .brand-text strong {
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      opacity: 0.75;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-links a span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Animation "fournée" au survol des liens */
+    .nav-links a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(248, 173, 74, 0.25), transparent 70%);
+      transform: translateX(-100%);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::before {
+      transform: translateX(0);
+    }
+
+    .nav-links a:hover {
+      color: var(--pain-fonce);
+    }
+
+    /* --- BOUTONS PÂTE QUI GONFLE --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1.45rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--blanc);
+      background: radial-gradient(circle at 30% 0, #ffe4bd, #d87027);
+      box-shadow: 0 18px 40px rgba(175, 94, 37, 0.55);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(0);
+      transition: var(--transition);
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 20%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 50% 0, rgba(255, 255, 255, 0.8), transparent 60%);
+      opacity: 0;
+      transform: translateY(-50%);
+      transition: var(--transition);
+    }
+
+    /* Animation "pâte qui lève" */
+    .btn:hover {
+      transform: translateY(-4px) scale(1.06);
+      border-radius: 2.4rem;
+      box-shadow: 0 24px 60px rgba(175, 94, 37, 0.7);
+    }
+
+    .btn:hover::before {
+      opacity: 1;
+      transform: translateY(0) scale(1.1);
+    }
+
+    /* Légère pulsation automatique */
+    .btn-pulse {
+      animation: pulsePate 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulsePate {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      40% {
+        transform: translateY(-2px) scale(1.03);
+      }
+      60% {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--pain-fonce);
+      border: 1px dashed rgba(123, 74, 37, 0.65);
+      box-shadow: none;
+    }
+
+    .btn-outline::before {
+      background: radial-gradient(circle at 50% 0, rgba(248, 173, 74, 0.3), transparent 60%);
+    }
+
+    .btn-icon {
+      font-size: 1rem;
+      transition: transform 0.25s ease;
+    }
+
+    .btn:hover .btn-icon {
+      transform: translateX(4px) rotate(5deg);
+    }
+
+    /* --- BAGUETTE DE SCROLL (progrès) --- */
+    .scroll-baguette {
+      position: fixed;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 180px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f5c68b, #d58c45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      padding: 2px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      z-index: 998;
+    }
+
+    .scroll-baguette-inner {
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fff3d5, #ffde9c);
+      height: 0%;
+      position: relative;
+    }
+
+    .scroll-baguette-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 10%, rgba(187, 112, 43, 0.16), transparent 55%);
+      mix-blend-mode: multiply;
+    }
+
+    @media (max-width: 820px) {
+      .scroll-baguette {
+        display: none;
+      }
+    }
+
+    /* --- LAYOUT --- */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
     section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
+      margin-top: 3.6rem;
+      position: relative;
     }
-    h1, h2 {
-      color: #003366;
+
+    .section-header {
+      margin-bottom: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--pain-dore);
     }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--pain-fonce);
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      max-width: 34rem;
+      opacity: 0.9;
+    }
+
+    /* --- HERO --- */
+    .hero {
+      margin-top: 1.8rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .hero-text {
+      position: relative;
+      padding: 1.7rem 1.7rem 1.9rem;
+      border-radius: 2rem;
+      background: rgba(255, 246, 233, 0.96);
+      box-shadow: var(--ombre-douce);
+      overflow: hidden;
+    }
+
+    /* Effet “cercle de farine” */
+    .hero-text::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.75);
+      left: -80px;
+      top: -80px;
+      box-shadow:
+        0 0 0 18px rgba(255, 255, 255, 0.3),
+        0 0 60px rgba(248, 173, 74, 0.45);
+      opacity: 0.7;
+      animation: farine 16s linear infinite;
+    }
+
+    @keyframes farine {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(180deg) scale(1.04);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(248, 173, 74, 0.55);
+      font-size: 0.8rem;
+      margin-bottom: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #41d683;
+      box-shadow: 0 0 0 6px rgba(65, 214, 131, 0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.3vw, 2.5rem);
+      line-height: 1.2;
+      color: var(--pain-fonce);
+      margin-bottom: 0.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 span {
+      color: var(--pain-dore);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      max-width: 32rem;
+      opacity: 0.92;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-details {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-size: 0.84rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-detail-label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    .hero-detail-value {
+      font-weight: 600;
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 100%;
+    }
+
+    .hero-main-card {
+      border-radius: 2.1rem;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+      position: relative;
+      background: #000;
+    }
+
+    .hero-main-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-main-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .hero-sticker {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 1.2rem;
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 0.75rem;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-floating {
+      position: absolute;
+      bottom: -0.4rem;
+      right: -0.3rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 1.4rem;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      animation: levitation 5.5s ease-in-out infinite;
+    }
+
+    @keyframes levitation {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .hero-floating strong {
+      color: var(--pain-fonce);
+      font-size: 0.85rem;
+    }
+
+    /* --- CARTES SERVICES : effet “tremblement léger” au survol --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: var(--rayon);
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(0);
+      transition: var(--transition);
+    }
+
+    /* petite silhouette de croissant en filigrane */
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 10px solid rgba(248, 173, 74, 0.15);
+      border-left-color: transparent;
+      border-bottom-color: transparent;
+      right: -40px;
+      top: -40px;
+      transform: rotate(20deg);
+      pointer-events: none;
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--pain-dore);
+      margin-bottom: 0.3rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--pain-fonce);
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 215, 165, 0.3);
+      font-size: 0.78rem;
+    }
+
+    /* Effet “tremblement de plateau” */
+    .card:hover {
+      animation: plateau 0.4s ease-in-out 1;
+      transform: translateY(-5px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.16);
+    }
+
+    @keyframes plateau {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateY(-3px) rotate(-1.2deg);
+      }
+      40% {
+        transform: translateY(-3px) rotate(1deg);
+      }
+      60% {
+        transform: translateY(-4px) rotate(-0.6deg);
+      }
+      80% {
+        transform: translateY(-4px) rotate(0.4deg);
+      }
+      100% {
+        transform: translateY(-5px) rotate(0deg);
+      }
+    }
+
+    /* --- GALERIE --- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.4rem;
+    }
+
+    .gallery-main,
+    .gallery-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .gallery-item {
+      border-radius: 1.4rem;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-tag {
+      position: absolute;
+      bottom: 0.8rem;
+      left: 0.9rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--blanc);
+      font-size: 0.75rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* --- CONTACT --- */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: var(--rayon);
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-list li strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.8;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-list a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .contact-list a:hover {
+      text-decoration-thickness: 2px;
+      color: var(--pain-fonce);
+    }
+
+    .contact-note {
+      margin-top: 1rem;
+      font-size: 0.86rem;
+      opacity: 0.9;
+    }
+
+    .contact-form {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--rayon);
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .contact-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    .field-group label {
+      font-weight: 600;
+    }
+
+    .field-group input,
+    .field-group textarea {
+      border-radius: 0.9rem;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      padding: 0.55rem 0.75rem;
+      outline: none;
+      font: inherit;
+      background: rgba(255, 255, 255, 0.96);
+      transition: var(--transition);
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus {
+      border-color: rgba(248, 173, 74, 0.95);
+      box-shadow: 0 0 0 1px rgba(248, 173, 74, 0.75);
+    }
+
+    .field-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* --- FOOTER --- */
     footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
+      margin-top: 3.5rem;
+      padding: 1.6rem;
+      background: linear-gradient(135deg, #3b2413, #1c1009);
+      color: var(--blanc);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-small {
+      opacity: 0.8;
+    }
+
+    /* --- ANIMATION APPARITION (Scroll Reveal) --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 900px) {
+      .hero,
+      .services-grid,
+      .gallery-grid,
+      .contact-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        gap: 1.4rem;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      main {
+        padding-inline: 1rem;
+      }
+
+      .services-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-text {
+        padding: 1.4rem 1.2rem 1.7rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Baguette de progression du scroll -->
+  <div class="scroll-baguette" aria-hidden="true">
+    <div class="scroll-baguette-inner"></div>
+  </div>
+
+  <!-- NAV -->
   <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-logo">BU</div>
+        <div class="brand-text">
+          <strong>BREADUP</strong>
+          <span>Boulangerie & service traiteur</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#services"><span>Nos pains</span></a>
+        <a href="#realisations"><span>La maison</span></a>
+        <a href="#contact"><span>Commander</span></a>
+      </nav>
+    </div>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text reveal">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          Pains & viennoiseries faits maison, chaque jour.
+        </div>
+        <h1>
+          Le <span>levain</span> de votre journée
+          commence chez <span>BREADUP</span>.
+        </h1>
+        <p class="hero-subtitle">
+          Boulangerie artisanale située à <strong>Saint Martin, Noyers-sur-Jabron (04200)</strong>.
+          Pains croustillants, viennoiseries au beurre et service traiteur pour vos événements.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-pulse">
+            Commander / Demander un devis
+            <span class="btn-icon">➜</span>
+          </a>
+          <a href="#services" class="btn btn-outline">
+            Découvrir la carte du fournil
+          </a>
+        </div>
+        <div class="hero-details">
+          <div class="hero-detail">
+            <span class="hero-detail-label">Adresse</span>
+            <span class="hero-detail-value">
+              Saint Martin<br>
+              Noyers-sur-Jabron 04200 – France
+            </span>
+          </div>
+          <div class="hero-detail">
+            <span class="hero-detail-label">Téléphone</span>
+            <span class="hero-detail-value">
+              <a href="tel:+33745505964">+33 7 45 50 59 64</a>
+            </span>
+          </div>
+          <div class="hero-detail">
+            <span class="hero-detail-label">E-mail</span>
+            <span class="hero-detail-value">
+              <a href="mailto:support@alvertae.shop">support@alvertae.shop</a>
+            </span>
+          </div>
+        </div>
+      </div>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
-    </div>
-  </section>
+      <div class="hero-visual reveal">
+        <div class="hero-main-card">
+          <img src="https://www.francebleu.fr/s3/cruiser-production/2021/06/b88511e8-56aa-4a71-b613-9073a9beeafb/1200x680_20190917_maison_becam-047.jpg" alt="Vitrine de boulangerie artisanale">
+          <div class="hero-sticker">
+            Sortie de four toutes les heures
+          </div>
+          <div class="hero-floating">
+            <strong>Service traiteur BREADUP</strong>
+            <span>Plateaux salés, viennoiseries, buffets gourmands pour vos événements.</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- SERVICES -->
+    <section id="services" class="reveal">
+      <div class="section-header">
+        <div class="section-kicker">Nos services</div>
+        <h2 class="section-title">La chaleur du fournil, dans toutes vos occasions</h2>
+        <p class="section-subtitle">
+          Du petit-déjeuner au cocktail dinatoire, nous préparons des produits frais,
+          réalisés sur place et pensés pour être partagés.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="card">
+          <div class="card-label">Pains</div>
+          <h3 class="card-title">Pains de tradition & spéciaux</h3>
+          <p class="card-text">
+            Baguette de tradition, pains de campagne, céréales, graines, pavés rustiques…
+            Tous nos pains sont façonnés à la main et cuits sur place.
+          </p>
+          <div class="card-pill">
+            ✔ Farines sélectionnées & levain maison
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-label">Viennoiseries</div>
+          <h3 class="card-title">Croissants, brioches & feuilletés</h3>
+          <p class="card-text">
+            Beurre AOP, feuilletage maison, brioches moelleuses :
+            le matin commence avec le parfum du fournil BREADUP.
+          </p>
+          <div class="card-pill">
+            🥐 Formules petit-déjeuner pour vos équipes
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-label">Traiteur</div>
+          <h3 class="card-title">Buffets salés & sucrés</h3>
+          <p class="card-text">
+            Mini-sandwichs, navettes, focaccias, pièces cocktail sucrées :
+            nous accompagnons vos réunions, séminaires et réceptions.
+          </p>
+          <div class="card-pill">
+            🎉 Devis personnalisé dès 10 personnes
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RÉALISATIONS / AMBIANCE -->
+    <section id="realisations" class="reveal">
+      <div class="section-header">
+        <div class="section-kicker">Ambiance BREADUP</div>
+        <h2 class="section-title">Une maison gourmande, du fournil au comptoir</h2>
+        <p class="section-subtitle">
+          Entre tradition et idées nouvelles, notre équipe pétrit, façonne, enfourne
+          et accueille chaque jour les amateurs de bon pain.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-main">
+          <div class="gallery-item">
+            <img src="https://avatars.mds.yandex.net/get-altay/15340601/2a0000019730af96a81237466bafb3861823/orig" alt="Assortiment de pains sur un comptoir">
+            <div class="gallery-tag">Assortiments de pains pour événements</div>
+          </div>
+        </div>
+        <div class="gallery-side">
+          <div class="gallery-item">
+            <img src="https://img.budgettravel.com/_1200x630_crop_center-center_82_none/ph2010041903889-08201420-124643_original.jpg?mtime=1409791135" alt="Petit-déjeuner avec viennoiseries et café">
+            <div class="gallery-tag">Formules petit-déjeuner en entreprise</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Pourquoi BREADUP ?</div>
+            <h3 class="card-title">Une boulangerie de proximité, à votre rythme</h3>
+            <p class="card-text">
+              Implantée à <strong>Saint Martin – Noyers-sur-Jabron (04200)</strong>,
+              BREADUP est pensée comme une maison de village : on y passe pour le pain,
+              pour un café, pour préparer un buffet de dernière minute.
+            </p>
+            <p class="card-text">
+              Besoin d’un service traiteur récurrent pour vos réunions ? D’un grand
+              nombre de viennoiseries pour une équipe ? Nous adaptons nos fournées à votre
+              calendrier.
+            </p>
+            <a href="#contact" class="btn btn-outline" style="margin-top:0.45rem;">
+              Parler de votre projet gourmand
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="section-header">
+        <div class="section-kicker">Contact & commandes</div>
+        <h2 class="section-title">Préparons ensemble votre prochaine fournée</h2>
+        <p class="section-subtitle">
+          Indiquez-nous la date, le type d’événement, le nombre de personnes
+          et vos envies (salé, sucré, mixte). Nous revenons vers vous avec une proposition claire.
+        </p>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="contact-card">
+          <ul class="contact-list">
+            <li>
+              <strong>Coordonnées</strong>
+              BREADUP<br>
+              Saint Martin<br>
+              Noyers-sur-Jabron 04200<br>
+              France
+            </li>
+            <li>
+              <strong>Téléphone</strong>
+              <a href="tel:+33745505964">+33 7 45 50 59 64</a>
+            </li>
+            <li>
+              <strong>E-mail</strong>
+              <a href="mailto:support@alvertae.shop">support@alvertae.shop</a>
+            </li>
+          </ul>
+          <p class="contact-note">
+            Pour les commandes traiteur, pensez à préciser :
+            date, horaires souhaités, lieu de livraison ou de retrait
+            et contraintes alimentaires (végétarien, sans porc, etc.).
+          </p>
+        </div>
+
+        <div class="contact-form">
+          <!-- Formulaire statique (non relié à un back-end) -->
+          <form>
+            <div class="field-row">
+              <div class="field-group" style="flex:1;">
+                <label for="nom">Nom complet</label>
+                <input id="nom" name="nom" type="text" placeholder="Votre nom" required>
+              </div>
+              <div class="field-group" style="flex:1;">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" placeholder="vous@example.com" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group" style="flex:1;">
+                <label for="telephone">Téléphone</label>
+                <input id="telephone" name="telephone" type="tel" placeholder="+33 7 ..." required>
+              </div>
+              <div class="field-group" style="flex:1;">
+                <label for="date">Date souhaitée</label>
+                <input id="date" name="date" type="date">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="message">Votre demande</label>
+              <textarea id="message" name="message" placeholder="Type d’événement, nombre de personnes, produits souhaités (pains, viennoiseries, traiteur)..."></textarea>
+            </div>
+            <button type="submit" class="btn">
+              Envoyer la demande
+              <span class="btn-icon">✉</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>© <span id="year"></span> BREADUP – Boulangerie & Service Traiteur.</div>
+        <div class="footer-small">
+          Saint Martin, Noyers-sur-Jabron 04200 – Tél : +33 7 45 50 59 64 – E-mail : support@alvertae.shop
+        </div>
+      </div>
+      <div class="footer-small">
+        Site vitrine en une page – animations de boutons & baguette de progression de scroll.
+      </div>
+    </div>
   </footer>
+
+  <script>
+    // Année automatique
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll(".reveal");
+
+    function handleReveal() {
+      const trigger = window.innerHeight * 0.85;
+      reveals.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < trigger) {
+          el.classList.add("visible");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", handleReveal);
+    window.addEventListener("load", handleReveal);
+
+    // Baguette de progression de scroll
+    const baguetteInner = document.querySelector(".scroll-baguette-inner");
+    function updateScrollBaguette() {
+      const scrollTop = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      baguetteInner.style.height = progress + "%";
+    }
+    window.addEventListener("scroll", updateScrollBaguette);
+    window.addEventListener("load", updateScrollBaguette);
+  </script>
 </body>
 </html>
